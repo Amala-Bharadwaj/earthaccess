@@ -97,6 +97,41 @@ TEST_CASES = {
             ],
         },
     },
+    "bounding-rectangle-crossing-antimeridian": {
+        "geometry": {
+            "BoundingRectangles": [
+                {
+                    "WestBoundingCoordinate": 80.0,
+                    "SouthBoundingCoordinate": -60.0,
+                    "EastBoundingCoordinate": -160.0,
+                    "NorthBoundingCoordinate": 60.0,
+                },
+            ],
+        },
+        "geojson": {
+            "type": "MultiPolygon",
+            "coordinates": [
+                [
+                    [
+                        [80.0, -60.0],
+                        [180.0, -60.0],
+                        [180.0, 60.0],
+                        [80.0, 60.0],
+                        [80.0, -60.0],
+                    ],
+                ],
+                [
+                    [
+                        [-180.0, -60.0],
+                        [-160.0, -60.0],
+                        [-160.0, 60.0],
+                        [-180.0, 60.0],
+                        [-180.0, -60.0],
+                    ],
+                ],
+            ],
+        },
+    },
     "single-gpolygon-without-exclusive-zone": {
         "geometry": {
             "GPolygons": [

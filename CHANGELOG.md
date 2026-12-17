@@ -26,6 +26,14 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
   [#1525](https://github.com/earthaccess-dev/earthaccess/pull/1525))
   ([@tlo1216](https://github.com/tlo1216))
 
+- `__geo_interface__` and `to_gdf()` now split a bounding rectangle that crosses
+  the antimeridian (west coordinate greater than east) into two polygons, one on
+  each side of 180 degrees. Before, such a rectangle became one polygon covering
+  the opposite side of the globe, so a Pacific collection spanning 80E to 160W
+  was drawn from 160W to 80E.
+  ([#PR](https://github.com/earthaccess-dev/earthaccess/pull/PR))
+  ([@Amala-Bharadwaj](https://github.com/Amala-Bharadwaj))
+
 ## [v1.0.0] - 2026-11-24
 
 ### Breaking changes

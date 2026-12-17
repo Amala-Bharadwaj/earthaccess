@@ -31,6 +31,17 @@ def _citation(*, doi: str, format_: str, language: str) -> str:
     return response.text
 
 
+def _split_at_antimeridian(west: float, east: float) -> list[tuple[float, float]]:
+    """Split a west-east longitude span into spans that do not cross 180 degrees.
+
+    In UMM, a bounding rectangle whose west coordinate is greater than its east
+    coordinate crosses the antimeridian.
+    """
+    if west > east:
+        return [(west, 180.0), (-180.0, east)]
+    return [(west, east)]
+
+
 def _geometry_to_geojson(geometry: dict[str, Any]) -> dict[str, object]:
     """Convert a UMM-G Geometry to a GeoJSON representation.
 
@@ -90,29 +101,18 @@ def _geometry_to_geojson(geometry: dict[str, Any]) -> dict[str, object]:
             "coordinates": [
                 [
                     [
-                        [
-                            rect["WestBoundingCoordinate"],
-                            rect["SouthBoundingCoordinate"],
-                        ],
-                        [
-                            rect["EastBoundingCoordinate"],
-                            rect["SouthBoundingCoordinate"],
-                        ],
-                        [
-                            rect["EastBoundingCoordinate"],
-                            rect["NorthBoundingCoordinate"],
-                        ],
-                        [
-                            rect["WestBoundingCoordinate"],
-                            rect["NorthBoundingCoordinate"],
-                        ],
-                        [
-                            rect["WestBoundingCoordinate"],
-                            rect["SouthBoundingCoordinate"],
-                        ],
+                        [west, rect["SouthBoundingCoordinate"]],
+                        [east, rect["SouthBoundingCoordinate"]],
+                        [east, rect["NorthBoundingCoordinate"]],
+                        [west, rect["NorthBoundingCoordinate"]],
+                        [west, rect["SouthBoundingCoordinate"]],
                     ],
                 ]
                 for rect in geometry["BoundingRectangles"]
+                for west, east in _split_at_antimeridian(
+                    rect["WestBoundingCoordinate"],
+                    rect["EastBoundingCoordinate"],
+                )
             ],
         }
 
